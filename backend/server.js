@@ -22,7 +22,7 @@ app.use(bodyParser.json({ limit: '200kb' }));
 const allowedOrigins = (process.env.CORS_ORIGINS || '').split(',').map((o) => o.trim()).filter(Boolean);
 app.use(cors(allowedOrigins.length ? { origin: allowedOrigins } : undefined));
 
-const port = 5000;
+const port = process.env.PORT || 5000;
 
 // MongoDB Connection
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/identeefi';
